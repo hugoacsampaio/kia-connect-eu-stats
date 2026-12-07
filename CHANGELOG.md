@@ -8,5 +8,6 @@
 - Login methods: 1Password (`op`, with or without a service account), system keychain, environment, prompt.
 - Data dir anywhere (`--data-dir`, `KIA_DATA_DIR`); owner-only files; rotating log.
 - Rate limit on car wake-ups (`KIA_FORCE_MIN_MINUTES`).
-- Private data check (`scripts/check_private.py`), pre-commit hook and CI job.
+- Private data check (`scripts/check_private.py`), pre-commit hook and CI job. The hook also
+  checks the commit author and committer (GitHub no-reply email, no private words).
 - macOS daily job installer.
