@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Pin `hyundai_kia_connect_api` to an exact version. Dependabot opens a pull request for each
+  new version, so CI tests it before an upgrade reaches the daily job.
+
 ## 0.1.0
 
 - `kia-stats` CLI: `status`, `all`, `summary`, `log`, `history`, `serve`, `init`, `import`, `where`, `auth`.

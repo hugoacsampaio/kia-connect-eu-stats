@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
-  "hyundai_kia_connect_api>=5.4.4",
+  "hyundai_kia_connect_api==5.4.4",  # pinned: Kia API changes break things; Dependabot proposes upgrades
   "python-dotenv>=1.0",
   "keyring>=25",
 ]
