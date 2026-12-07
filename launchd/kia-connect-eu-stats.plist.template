@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template for the daily log job. Do not load this file directly:
+  install-daily-job.sh fills in the placeholders and installs it.
+  If the Mac is asleep at the set time, launchd runs the job at the next wake.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kia-connect-eu-stats.log</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{REPO}}/.venv/bin/kia-stats</string>
+    <string>log</string>
+    <string>--data-dir</string>
+    <string>{{DATA_DIR}}</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>{{HOUR}}</integer>
+    <key>Minute</key>
+    <integer>{{MINUTE}}</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>{{DATA_DIR}}/logs/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>{{DATA_DIR}}/logs/launchd.log</string>
+</dict>
+</plist>

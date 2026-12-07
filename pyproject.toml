@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kia-connect-eu-stats"
+version = "0.1.0"
+description = "Read key stats for Kia cars from the Kia Connect Europe cloud, as a library, CLI or local JSON API. Private data stays local."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+  "hyundai_kia_connect_api>=5.4.4",
+  "python-dotenv>=1.0",
+  "keyring>=25",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+kia-stats = "kia_connect_eu_stats.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

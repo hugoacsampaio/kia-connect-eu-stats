@@ -1,0 +1,23 @@
+# Private data belongs in the data dir, outside this repo. These lines are a second guard.
+.env
+.env.*
+!.env.example
+*.env
+private-words.txt
+history/
+logs/
+state.json
+token.json
+*.json
+*.jsonl
+*.log
+
+# local tooling
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+*.bak
+.DS_Store
