@@ -31,6 +31,14 @@ python3 -m venv .venv
 .venv/bin/kia-stats status      # first login; Kia may send a one-time code
 ```
 
+Run it from any folder: link the command into a folder on your `PATH`.
+
+```bash
+mkdir -p ~/.local/bin && ln -sf "$PWD/.venv/bin/kia-stats" ~/.local/bin/kia-stats
+```
+
+If `~/.local/bin` is not on your `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc`.
+
 ## Commands
 
 | Command | What it does |
