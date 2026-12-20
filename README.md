@@ -13,16 +13,18 @@ script, from your own app, or over a local JSON API. Private data stays on your 
 
 ## How it is built
 
-- **Safe for the car.** Waking the car drains its 12V battery, so a forced wake-up is refused
-  if the last one was less than 30 minutes ago.
-- **Kind to Kia's servers.** Cloud reads are cached for 5 minutes, so apps that poll the local
-  API never flood Kia.
-- **Locked-down API.** The local JSON API listens on 127.0.0.1 only. Remote access needs an
-  explicit flag and a bearer token.
-- **Private by design.** Settings, history and secrets live outside the repo. A pre-commit hook
-  and CI scan every change for email addresses, tokens, GPS coordinates and VINs.
-- **Tested with invented data only.** CI runs the tests and the privacy scan on every push, and
-  CodeQL scans the code.
+I wanted something I could leave running every day without worrying about it.
+
+Every time you wake the car for fresh data it uses a bit of the 12V battery, so the tool won't
+wake it again within 30 minutes. It also keeps Kia's answers for 5 minutes, so my other apps can
+ask as often as they like without hammering Kia's servers.
+
+The local API only answers on my own machine. To reach it from another device you have to
+switch that on and set a token.
+
+None of my car's data goes into this repo. Settings, history and passwords live elsewhere, and a
+check runs on every commit, and again on GitHub, to catch anything that slips through: an email
+address, a token, a GPS position or the car's VIN. The tests only use made-up data.
 
 Status: early (0.1). Built and used on macOS. The code is cross-platform Python, but only
 macOS is tested; the daily job installer is macOS-only.
