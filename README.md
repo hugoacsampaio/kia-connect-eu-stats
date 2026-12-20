@@ -13,18 +13,13 @@ script, from your own app, or over a local JSON API. Private data stays on your 
 
 ## How it is built
 
-I wanted something I could leave running every day without worrying about it.
+I wanted to leave it running daily without worrying about it.
 
-Every time you wake the car for fresh data it uses a bit of the 12V battery, so the tool won't
-wake it again within 30 minutes. It also keeps Kia's answers for 5 minutes, so my other apps can
-ask as often as they like without hammering Kia's servers.
-
-The local API only answers on my own machine. To reach it from another device you have to
-switch that on and set a token.
-
-None of my car's data goes into this repo. Settings, history and passwords live elsewhere, and a
-check runs on every commit, and again on GitHub, to catch anything that slips through: an email
-address, a token, a GPS position or the car's VIN. The tests only use made-up data.
+- It wakes the car at most once every 30 minutes, to spare the 12V battery.
+- It keeps Kia's answers for 5 minutes, so my apps never hammer Kia's servers.
+- The local API answers only on my own machine, unless you switch it on and set a token.
+- No car data goes in this repo. A check on every commit and on GitHub catches emails, tokens,
+  GPS positions and VINs. Tests use made-up data.
 
 Status: early (0.1). Built and used on macOS. The code is cross-platform Python, but only
 macOS is tested; the daily job installer is macOS-only.
