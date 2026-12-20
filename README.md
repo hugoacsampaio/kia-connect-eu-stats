@@ -1,5 +1,7 @@
 # kia-connect-eu-stats
 
+[![ci](https://github.com/hugoacsampaio/kia-connect-eu-stats/actions/workflows/ci.yml/badge.svg)](https://github.com/hugoacsampaio/kia-connect-eu-stats/actions/workflows/ci.yml)
+
 Read key stats for Kia cars from the **Kia Connect Europe** cloud, and use them from a
 script, from your own app, or over a local JSON API. Private data stays on your machine.
 
@@ -8,6 +10,19 @@ script, from your own app, or over a local JSON API. Private data stays on your 
 - **Several login methods.** 1Password (with or without a service account), system keychain, environment variable, or prompt.
 - **Private data stays local,** in a folder you choose. Secrets stay in 1Password or the keychain.
 - **History.** The car keeps about 30 days of daily stats; `kia-stats log` keeps them for good.
+
+## How it is built
+
+- **Safe for the car.** Waking the car drains its 12V battery, so a forced wake-up is refused
+  if the last one was less than 30 minutes ago.
+- **Kind to Kia's servers.** Cloud reads are cached for 5 minutes, so apps that poll the local
+  API never flood Kia.
+- **Locked-down API.** The local JSON API listens on 127.0.0.1 only. Remote access needs an
+  explicit flag and a bearer token.
+- **Private by design.** Settings, history and secrets live outside the repo. A pre-commit hook
+  and CI scan every change for email addresses, tokens, GPS coordinates and VINs.
+- **Tested with invented data only.** CI runs the tests and the privacy scan on every push, and
+  CodeQL scans the code.
 
 Status: early (0.1). Built and used on macOS. The code is cross-platform Python, but only
 macOS is tested; the daily job installer is macOS-only.
@@ -22,7 +37,7 @@ servers at any time and break it.
 Needs Python 3.13+ and a Kia Connect account in Europe.
 
 ```bash
-git clone https://github.com/<owner>/kia-connect-eu-stats.git
+git clone https://github.com/hugoacsampaio/kia-connect-eu-stats.git
 cd kia-connect-eu-stats
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
